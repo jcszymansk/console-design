@@ -23,6 +23,12 @@ android {
     }
 }
 
+// The recorded screenshots in src/test/screenshots are the baselines: check verifies every
+// preview against them, so a visual change fails the build until it is recorded on purpose.
+tasks.named("check") {
+    dependsOn("verifyRoborazziDebug")
+}
+
 // ui-test-manifest declares the ComponentActivity that createComposeRule launches; keep it out of
 // the release AAR, so the release unit tests are disabled.
 androidComponents {

@@ -11,11 +11,11 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-private const val OUTPUT_DIR = "build/outputs/roborazzi"
+private const val OUTPUT_DIR = "src/test/screenshots"
 
 /**
- * Renders each component preview to its own PNG under `design/build/outputs/roborazzi/`. The
- * previews show every component and its states. There are no baselines, so no test compares pixels.
+ * Renders each component preview and compares it with its baseline in `design/src/test/screenshots/`.
+ * The previews show every component and its states.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
