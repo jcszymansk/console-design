@@ -118,19 +118,19 @@ private fun EditSample() {
 }
 
 @Preview(name = "Settings dark", widthDp = 360, heightDp = 800)
-@Composable private fun SettingsDark() = ConsoleTheme(darkTheme = true) { SettingsSample() }
+@Composable internal fun SettingsDark() = ConsoleTheme(darkTheme = true) { SettingsSample() }
 
 @Preview(name = "Settings light", widthDp = 360, heightDp = 800)
-@Composable private fun SettingsLight() = ConsoleTheme(darkTheme = false) { SettingsSample() }
+@Composable internal fun SettingsLight() = ConsoleTheme(darkTheme = false) { SettingsSample() }
 
 @Preview(name = "Messages dark", widthDp = 360, heightDp = 800)
-@Composable private fun MessagesDark() = ConsoleTheme(darkTheme = true) { MessagesSample() }
+@Composable internal fun MessagesDark() = ConsoleTheme(darkTheme = true) { MessagesSample() }
 
 @Preview(name = "Messages light", widthDp = 360, heightDp = 800)
-@Composable private fun MessagesLight() = ConsoleTheme(darkTheme = false) { MessagesSample() }
+@Composable internal fun MessagesLight() = ConsoleTheme(darkTheme = false) { MessagesSample() }
 
 @Preview(name = "Edit dark", widthDp = 360, heightDp = 800)
-@Composable private fun EditDark() = ConsoleTheme(darkTheme = true) { EditSample() }
+@Composable internal fun EditDark() = ConsoleTheme(darkTheme = true) { EditSample() }
 
 @Preview(name = "Edit light", widthDp = 360, heightDp = 800)
-@Composable private fun EditLight() = ConsoleTheme(darkTheme = false) { EditSample() }
+@Composable internal fun EditLight() = ConsoleTheme(darkTheme = false) { EditSample() }

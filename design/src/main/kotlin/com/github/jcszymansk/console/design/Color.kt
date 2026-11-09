@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.Color
 
 /**
  * Colour tokens for the shared "Console" look (variant B, blue accent).
- * Names match the CSS variables in the mockups (reference/*.html).
+ * Names match the CSS variables in the mockups (design-reference/console-*.html).
  *
  * Rule of thumb:
  *  - accent       -> selected / active state and the ONE primary action per screen

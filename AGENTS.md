@@ -30,6 +30,27 @@ a higher one.
 
 The build needs `ANDROID_HOME` pointing at an Android SDK with the platform for compileSdk.
 
+## Build
+
+Run the commands from the repository root through the wrapper:
+
+```sh
+./gradlew :design:check              # compiles, runs lint, the unit tests and the screenshot check
+./gradlew :design:recordRoborazziDebug # rewrites the screenshot baselines
+./gradlew :design:assembleRelease    # builds the release AAR
+./gradlew help --warning-mode=all    # shows deprecation warnings; none may point at this repository
+```
+
+Every preview has a 720 x 1600 baseline in `design/src/test/screenshots/`: `examples_*.png` for
+the example screens, to compare with `design-reference/png/` for layout, spacing and colour, and
+`components_*.png` for the component previews, which have no reference renders. `check` runs
+`verifyRoborazziDebug`, which fails on any pixel difference and writes the comparison images
+under `design/build/outputs/roborazzi/`. When a change is meant to look different, run
+`recordRoborazziDebug`, look at every changed baseline, and commit them with the change. The tests
+run on Robolectric SDK 34, because Robolectric needs Java 21 for newer SDKs.
+
+There are no device tests, so there is nothing to run on an emulator.
+
 ## Rules
 
 - No hard-coded colours or text sizes outside `Color.kt`, `Type.kt` and `Theme.kt`.
