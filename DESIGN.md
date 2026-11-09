@@ -12,7 +12,7 @@ Source of truth, in this order:
 - Wrap the app in `ConsoleTheme { }`. It follows the system dark/light setting. Support both themes on every screen.
 - **No dynamic colour** (no `dynamicDarkColorScheme` / `dynamicLightColorScheme`). The three apps must look the same.
 - Read colours from `Console.colors.*` and text styles from `Console.type.*`. Never write `Color(0x...)` or `fontSize = ...sp` in screen code.
-- The accent (blue) marks only: the selected tab/segment/day, the currently playing item, the single primary action, active switches, unread counts. Never use it for decoration, headers or icons at rest.
+- The accent (blue) marks only: the selected tab/segment/day, the currently playing item, the single primary action, active switches, unread counts, links in key-value tables. Never use it for decoration, headers or icons at rest.
 - Red (`urgentContainer`) and yellow (`high`) are for ntrecv priorities only. `warn*` is for the "Android may stop the app" banner only. `danger` is for destructive text actions.
 
 ## Type

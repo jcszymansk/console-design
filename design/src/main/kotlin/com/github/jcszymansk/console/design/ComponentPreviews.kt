@@ -153,12 +153,12 @@ private fun DataSample() {
         Column(Modifier.padding(ConsoleDimens.screenPadding), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             KeyValueTable(
                 rows = listOf(
-                    "Station" to "KEXP",
-                    "Bitrate" to "128 kbps",
-                    "Codec" to "MP3",
-                    "Listeners" to "42",
+                    KeyValueRow("Station", "KEXP"),
+                    KeyValueRow("Bitrate", "128 kbps"),
+                    KeyValueRow("Codec", "MP3"),
+                    KeyValueRow("Listeners", "42"),
+                    KeyValueRow("Web", "arrow.nl", onClick = {}),
                 ),
-                accentKeys = setOf("Codec"),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 InitialsTile("KX")

@@ -32,6 +32,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -43,9 +44,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -613,12 +619,21 @@ fun PickerField(
 // Data display
 // ---------------------------------------------------------------------------
 
-/** Key-value block (stream info, message details): KEY in mono uppercase, value in mono. */
+/**
+ * One line of a [KeyValueTable]. A row with [onClick] is a link: its value is drawn in the accent,
+ * the whole row is the click target, and it is the only use of the accent in this table.
+ */
+@Immutable
+data class KeyValueRow(val key: String, val value: String, val onClick: (() -> Unit)? = null)
+
+/**
+ * Key-value block (stream info, message details): KEY in mono uppercase, value in mono. The accent
+ * marks a link value and nothing else, so it must never be used to highlight a plain value.
+ */
 @Composable
 fun KeyValueTable(
-    rows: List<Pair<String, String>>,
+    rows: List<KeyValueRow>,
     modifier: Modifier = Modifier,
-    accentKeys: Set<String> = emptySet(),
 ) {
     val c = Console.colors
     Column(
@@ -628,14 +643,47 @@ fun KeyValueTable(
             .padding(vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        rows.forEach { (k, v) ->
-            Row {
-                Text(k.uppercase(), style = Console.type.dataSmall.copy(letterSpacing = Console.type.label.letterSpacing),
-                    color = c.textTertiary, modifier = Modifier.width(110.dp))
-                Text(v, style = Console.type.dataValue, color = if (k in accentKeys) c.accent else c.text)
+        rows.forEach { row ->
+            val onClick = row.onClick
+            if (onClick == null) {
+                Row {
+                    KeyValueKey(row.key)
+                    Text(row.value, style = Console.type.dataValue, color = c.text)
+                }
+            } else {
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = ConsoleDimens.touchTarget)
+                        .clickable(onClick = onClick),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    KeyValueKey(row.key)
+                    // The link lives in the semantics only: a visible LinkAnnotation would add a
+                    // glyph-sized click target inside the row.
+                    val link = buildAnnotatedString {
+                        withLink(LinkAnnotation.Clickable(tag = "link") { onClick() }) { append(row.value) }
+                    }
+                    Text(
+                        row.value,
+                        style = Console.type.dataValue,
+                        color = c.accent,
+                        modifier = Modifier.clearAndSetSemantics { text = link },
+                    )
+                }
             }
         }
     }
+}
+
+@Composable
+private fun KeyValueKey(key: String) {
+    Text(
+        key.uppercase(),
+        style = Console.type.dataSmall.copy(letterSpacing = Console.type.label.letterSpacing),
+        color = Console.colors.textTertiary,
+        modifier = Modifier.width(110.dp),
+    )
 }
 
 /** Station logo placeholder / initials tile. [active] = currently playing. Real logos go in the same 38 dp box. */
