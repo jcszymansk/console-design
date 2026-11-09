@@ -43,15 +43,11 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.text
-import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -654,22 +650,10 @@ fun KeyValueTable(
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .heightIn(min = ConsoleDimens.touchTarget)
-                        .clickable(onClick = onClick),
-                    verticalAlignment = Alignment.CenterVertically,
+                        .clickable(onClickLabel = stringResource(R.string.console_open_link), onClick = onClick),
                 ) {
                     KeyValueKey(row.key)
-                    // The link lives in the semantics only: a visible LinkAnnotation would add a
-                    // glyph-sized click target inside the row.
-                    val link = buildAnnotatedString {
-                        withLink(LinkAnnotation.Clickable(tag = "link") { onClick() }) { append(row.value) }
-                    }
-                    Text(
-                        row.value,
-                        style = Console.type.dataValue,
-                        color = c.accent,
-                        modifier = Modifier.clearAndSetSemantics { text = link },
-                    )
+                    Text(row.value, style = Console.type.dataValue, color = c.accent)
                 }
             }
         }

@@ -1,14 +1,12 @@
 package com.github.jcszymansk.console.design
 
-import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertHasNoClickAction
-import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertTouchHeightIsEqualTo
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.text.AnnotatedString
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -16,7 +14,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** Behaviour of a [KeyValueTable] row that has an `onClick`: a click target and a link for accessibility. */
+/** Behaviour of a [KeyValueTable] row that has an `onClick`: a click target at row height with a labelled click action. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h800dp-xhdpi")
@@ -53,20 +51,27 @@ class KeyValueTableTest {
         composeRule.onNodeWithText("KEXP").assertHasNoClickAction()
     }
 
-    @Test fun linkRowIsAtLeastTouchTargetTall() {
+    @Test fun linkRowTouchHeightIsTouchTarget() {
         setTable()
 
-        composeRule.onNodeWithText("arrow.nl").assertHeightIsAtLeast(ConsoleDimens.touchTarget)
+        composeRule.onNodeWithText("arrow.nl").assertTouchHeightIsEqualTo(ConsoleDimens.touchTarget)
     }
 
-    @Test fun linkRowExposesValueAsLink() {
+    @Test fun linkRowHasPlainRowHeight() {
         setTable()
 
-        // The merged row also carries the key text, so pick the value out of the list.
-        val texts = composeRule.onNodeWithText("arrow.nl").fetchSemanticsNode().config[SemanticsProperties.Text]
-        val value: AnnotatedString = texts.first { it.text == "arrow.nl" }
+        // The plain row has no semantics node of its own, so its value text gives the row height.
+        val linkHeight = composeRule.onNodeWithText("arrow.nl").fetchSemanticsNode().size.height
+        val plainHeight = composeRule.onNodeWithText("KEXP").fetchSemanticsNode().size.height
 
-        assertEquals("arrow.nl", value.text)
-        assertTrue("link annotation", value.getLinkAnnotations(0, value.length).isNotEmpty())
+        assertEquals("row height", plainHeight, linkHeight)
+    }
+
+    @Test fun linkRowClickActionIsLabelledOpenLink() {
+        setTable()
+
+        val action = composeRule.onNodeWithText("arrow.nl").fetchSemanticsNode().config[SemanticsActions.OnClick]
+
+        assertEquals("Open link", action.label)
     }
 }
