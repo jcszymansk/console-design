@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Variant B — Console</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2457D6}a:hover{color:#1A3F9E}
+.th-dark{--bg:#111315;--s1:#1A1D20;--s2:#23272B;--s3:#33383D;--ln:#262A2E;--ln2:#1E2225;--bd:#2E3337;--bd2:#3A4045;--tx:#E8EAEB;--tx2:#9AA1A6;--tx3:#8D959A;--ctl:#C9CED1;--mi:#5F676C;--board:#2A2D30;--cap:#E8EAEB;--cap2:#A3AAAF;--urgbg:#FF6B5E;--urgtx:#1F0703;--high:#E3B341;--ok:#8FD19A;--okbd:#3D5A40;--del:#FF7A6E;--wbg:#1C1A12;--wbd:#4A4020;--wtx:#E9DFC4;--wic:#E3B341;--swoff:#2E3337;--knob:#8D959A}
+.th-light{--bg:#F6F7F8;--s1:#ECEEF0;--s2:#E1E4E7;--s3:#FFFFFF;--ln:#DADEE2;--ln2:#E6E9EC;--bd:#CDD2D6;--bd2:#B9C0C5;--tx:#15181B;--tx2:#4F585E;--tx3:#5E676D;--ctl:#3A4247;--mi:#9AA1A6;--board:#C9CDD0;--cap:#15181B;--cap2:#4F585E;--urgbg:#C42B21;--urgtx:#FFFFFF;--high:#8A5A00;--ok:#2E6B37;--okbd:#9CC7A2;--del:#B42318;--wbg:#FFF6DB;--wbd:#EBD9A0;--wtx:#3D2E00;--wic:#8A5A00;--swoff:#CDD2D6;--knob:#FFFFFF}
+.th-dark.ac-blue{--acc:#7FA8FF;--onacc:#0A1530}
+.th-light.ac-blue{--acc:#2457D6;--onacc:#FFFFFF}
+.th-dark.ac-teal{--acc:#4CC9B8;--onacc:#03201B}
+.th-light.ac-teal{--acc:#0A7468;--onacc:#FFFFFF}
+.th-dark.ac-mono{--acc:#E8EAEB;--onacc:#111315}
+.th-light.ac-mono{--acc:#15181B;--onacc:#FFFFFF}
+.bd svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bd .fs{fill:currentColor;stroke:none}
+.bd{width:2888px;height:940px;box-sizing:border-box;padding:40px 48px;background:var(--board);display:flex;gap:72px;font-family:'Archivo',system-ui,sans-serif;color:var(--tx)}
+.group{display:flex;flex-direction:column;gap:14px}
+.cap{font-size:15px;font-weight:600;color:var(--cap)}
+.cap span{font-weight:400;color:var(--cap2);margin-left:10px}
+.pair{display:flex;gap:32px}
+.ph{width:360px;height:800px;background:var(--bg);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.mono{font-family:'JetBrains Mono',monospace}
+.bar{height:52px;display:flex;align-items:center;padding:0 4px 0 16px;gap:2px;flex:none}
+.bar.back{padding-left:4px}
+.bar h1{font-size:18px;font-weight:600;margin:0;flex:1}
+.bar h1.sub{font-size:17px;font-weight:500}
+.bar h1.dim{font:400 13px 'JetBrains Mono',monospace;color:var(--tx2)}
+.bar h1 small{font:500 12px 'JetBrains Mono',monospace;color:var(--onacc);background:var(--acc);border-radius:3px;padding:1px 5px;margin-left:8px;vertical-align:2px}
+.ib{width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--ctl);padding:0;flex:none}
+.ib svg{width:22px;height:22px}
+.tabs{display:flex;gap:18px;padding:0 16px;border-bottom:1px solid var(--ln);flex:none}
+.tab{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3);padding:12px 0 10px;border:0;border-bottom:2px solid transparent;background:none}
+.tab.on{color:var(--acc);border-bottom-color:var(--acc)}
+.fill{flex:1;overflow:hidden}
+.grow{flex:1;min-width:0}
+.st{display:flex;align-items:center;gap:12px;padding:0 6px 0 16px;height:60px;border-bottom:1px solid var(--ln2)}
+.st.on{background:var(--s1)}
+.tile{width:38px;height:38px;border-radius:4px;background:var(--s2);display:flex;align-items:center;justify-content:center;font:500 13px 'JetBrains Mono',monospace;color:var(--ctl);flex:none}
+.st.on .tile,.tile.on{background:var(--acc);color:var(--onacc)}
+.name{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{font:400 12px 'JetBrains Mono',monospace;color:var(--tx2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st .kb{font:400 12px 'JetBrains Mono',monospace;color:var(--tx2);width:44px;text-align:right}
+.hf{width:18px;height:18px;color:var(--acc)}
+.ho{width:18px;height:18px;color:var(--mi)}
+.mini{height:62px;flex:none;background:var(--s1);border-top:1px solid var(--ln);display:flex;align-items:center;gap:12px;padding:0 10px 0 16px}
+.live{font:500 10px 'JetBrains Mono',monospace;color:var(--onacc);background:var(--acc);border-radius:3px;padding:1px 4px;margin-right:6px}
+.sq{width:44px;height:44px;border-radius:6px;background:var(--acc);color:var(--onacc);border:0;display:flex;align-items:center;justify-content:center;padding:0;flex:none}
+.sq svg{width:18px;height:18px}
+.np{padding:4px 20px 0;display:flex;flex-direction:column}
+.art{width:100%;height:200px;border-radius:6px;background:var(--s1);display:flex;align-items:center;justify-content:center;font:500 52px 'JetBrains Mono',monospace;color:var(--acc);margin:8px 0 20px}
+.np h2{font-size:22px;font-weight:600;margin:0}
+.np p{margin:10px 0 0;font-size:16px;line-height:1.5;color:var(--tx)}
+.trk{font-size:15px;color:var(--ctl);margin-top:6px}
+.trk b{font-weight:500;color:var(--tx)}
+.ctl{display:flex;align-items:center;gap:10px;margin:20px 0}
+.bigsq{flex:1;height:56px;border-radius:6px;background:var(--acc);color:var(--onacc);border:0;display:flex;align-items:center;justify-content:center;gap:10px;font:600 15px 'Archivo',sans-serif}
+.bigsq svg{width:20px;height:20px}
+.ghost{width:56px;height:56px;border-radius:6px;background:var(--s1);border:1px solid var(--bd);color:var(--ctl);display:flex;align-items:center;justify-content:center;padding:0}
+.ghost svg{width:22px;height:22px}
+.ghost .acc{color:var(--acc)}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);row-gap:10px;font-size:13px;padding:16px 0;border-top:1px solid var(--ln);margin:0}
+.kv dt{font:400 12px 'JetBrains Mono',monospace;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em;margin:0}
+.kv dd{margin:0;font-family:'JetBrains Mono',monospace;color:var(--tx)}
+.kv dd.acc{color:var(--acc)}
+.day{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);padding:18px 16px 8px;display:flex;justify-content:space-between;align-items:center}
+.day button{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);background:none;border:0;padding:6px 0}
+.sm{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px;padding:11px 16px;border-bottom:1px solid var(--ln2)}
+.sm .tm{font:500 15px 'JetBrains Mono',monospace;color:var(--tx)}
+.sm .msg{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm .to{font:400 12px 'JetBrains Mono',monospace;color:var(--tx2);margin-top:4px;display:flex;gap:8px;align-items:center}
+.tag{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.05em;border:1px solid var(--bd2);color:var(--ctl);border-radius:3px;padding:1px 5px}
+.tag.ok{border-color:var(--okbd);color:var(--ok)}
+.sm.done .tm,.sm.done .msg{color:var(--tx3)}
+.fab{position:absolute;right:16px;bottom:16px;height:52px;padding:0 18px 0 14px;border-radius:6px;background:var(--acc);color:var(--onacc);border:0;display:flex;align-items:center;gap:8px;font:600 15px 'Archivo',sans-serif}
+.fab svg{width:20px;height:20px}
+.save{height:36px;padding:0 16px;border-radius:5px;background:var(--acc);color:var(--onacc);border:0;font:600 14px 'Archivo',sans-serif;margin-right:10px}
+.form{padding:8px 16px;display:flex;flex-direction:column;gap:16px}
+.f label,.flbl{display:block;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);margin-bottom:6px}
+.box{background:var(--s1);border:1px solid var(--ln);border-radius:5px;min-height:46px;box-sizing:border-box;display:flex;align-items:center;padding:0 4px 0 12px;gap:8px;color:var(--tx);font-size:15px}
+.box svg{width:20px;height:20px;color:var(--tx2);flex:none}
+.box.area{align-items:flex-start;padding:12px;height:92px}
+.box input,.box textarea{border:0;outline:0;padding:0;background:none;color:var(--tx);resize:none}
+.cnt{font:400 12px 'JetBrains Mono',monospace;color:var(--tx3);text-align:right;margin-top:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.two .box{padding:0 12px;gap:10px;font-family:'JetBrains Mono',monospace;font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--s1);border-radius:6px;padding:4px}
+.seg button{height:34px;border:0;border-radius:4px;background:none;font:500 13px 'Archivo',sans-serif;color:var(--tx2);padding:0}
+.seg button.on{background:var(--s3);color:var(--acc)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px}
+.days button{height:38px;border-radius:4px;border:1px solid var(--bd);background:none;font:500 12px 'JetBrains Mono',monospace;color:var(--tx2);padding:0}
+.days button.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.hint{font:400 12px 'JetBrains Mono',monospace;color:var(--tx2);line-height:1.6;border-top:1px solid var(--ln);padding-top:12px}
+.hint b{color:var(--tx);font-weight:500}
+.chips{display:flex;gap:6px;padding:2px 16px 10px;flex:none;border-bottom:1px solid var(--ln)}
+.chip{height:30px;border:1px solid var(--bd);border-radius:4px;background:none;display:flex;align-items:center;gap:6px;padding:0 10px;font:500 12px 'JetBrains Mono',monospace;color:var(--ctl)}
+.chip svg{width:14px;height:14px}
+.nm{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;padding:11px 16px 11px 12px;border-bottom:1px solid var(--ln2)}
+.pt{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.04em;text-align:center;border-radius:3px;padding:2px 0;margin-top:2px;height:14px;line-height:14px}
+.p-urg{background:var(--urgbg);color:var(--urgtx)}
+.p-high{border:1px solid var(--high);color:var(--high);line-height:12px}
+.p-def{border:1px solid var(--bd2);color:var(--tx2);line-height:12px}
+.p-low,.p-min{color:var(--tx3)}
+.nm .top{display:flex;justify-content:space-between;font:400 12px 'JetBrains Mono',monospace;color:var(--tx3)}
+.nm .ttl{font-size:15px;margin-top:3px}
+.nm .ttl.un{font-weight:600;color:var(--tx)}
+.nm .ttl.rd{color:var(--tx2)}
+.nm .body{font-size:14px;color:var(--tx2);margin-top:2px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.warn{margin:6px 16px 6px;border:1px solid var(--wbd);background:var(--wbg);border-radius:6px;padding:12px;display:flex;gap:10px;align-items:center;color:var(--wtx);font-size:14px;line-height:1.4}
+.warn svg{width:20px;height:20px;color:var(--wic);flex:none}
+.warn button{background:var(--acc);color:var(--onacc);border:0;border-radius:4px;height:32px;padding:0 14px;font:600 13px 'Archivo',sans-serif;flex:none}
+.pref{display:flex;align-items:center;gap:12px;padding:0 16px;min-height:50px;border-bottom:1px solid var(--ln2)}
+.pref .t{font-size:15px;flex:1;min-width:0}
+.pref .v{font:400 13px 'JetBrains Mono',monospace;color:var(--tx2);text-align:right}
+.sw{width:40px;height:22px;border-radius:4px;background:var(--swoff);position:relative;flex:none;border:0;padding:0}
+.sw i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:3px;background:var(--knob)}
+.sw.on{background:var(--acc)}
+.sw.on i{left:21px;background:var(--onacc)}
+</style>
+</helmet>
+<div class="{{rootCls}}">
+
+<div class="group">
+<div class="cap">FreeNetRadio<span>Browse · Now playing</span></div>
+<div class="pair">
+<div class="ph">
+<div class="bar">
+<h1>Radio</h1>
+<button class="ib" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<button class="ib" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="fs" cx="12" cy="5" r="1.6"></circle><circle class="fs" cx="12" cy="12" r="1.6"></circle><circle class="fs" cx="12" cy="19" r="1.6"></circle></svg></button>
+</div>
+<div class="tabs">
+<button class="tab">Fav</button>
+<button class="tab on">Popular</button>
+<button class="tab">New</button>
+<button class="tab">Country</button>
+<button class="tab">Genre</button>
+</div>
+<div class="fill">
+<sc-for list="{{stations}}" as="s" hint-placeholder-count="9">
+<div class="{{s.cls}}">
+<div class="tile">{{s.i}}</div>
+<div class="grow"><div class="name">{{s.n}}</div><div class="meta">{{s.m}}</div></div>
+<div class="kb">{{s.kb}}</div>
+<button class="ib" aria-label="Favourite" style="width:40px">
+<sc-if value="{{s.fav}}" hint-placeholder-val="{{false}}"><svg class="hf" viewBox="0 0 24 24" aria-hidden="true"><path class="fs" d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"></path></svg></sc-if>
+<sc-if value="{{s.nofav}}" hint-placeholder-val="{{true}}"><svg class="ho" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"></path></svg></sc-if>
+</button>
+</div>
+</sc-for>
+</div>
+<div class="mini">
+<div class="tile on">AR</div>
+<div class="grow"><div class="name" style="font-size:14px;font-weight:600">Arrow Classic Rock</div><div class="meta"><span class="live">LIVE</span>Iggy Pop &amp; Kate Pierson — Candy</div></div>
+<button class="sq" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="fs" x="6" y="4" width="4" height="16" rx="1"></rect><rect class="fs" x="14" y="4" width="4" height="16" rx="1"></rect></svg></button>
+</div>
+</div>
+
+<div class="ph">
+<div class="bar back">
+<button class="ib" aria-label="Close player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<h1 class="dim" style="font:500 16px 'Archivo',sans-serif">Now playing</h1>
+<button class="ib" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="fs" cx="12" cy="5" r="1.6"></circle><circle class="fs" cx="12" cy="12" r="1.6"></circle><circle class="fs" cx="12" cy="19" r="1.6"></circle></svg></button>
+</div>
+<div class="np">
+<div class="art">AR</div>
+<h2>Arrow Classic Rock</h2>
+<div class="trk"><b>Candy</b> — Iggy Pop &amp; Kate Pierson</div>
+<div class="ctl">
+<button class="bigsq"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="fs" x="6" y="4" width="4" height="16" rx="1"></rect><rect class="fs" x="14" y="4" width="4" height="16" rx="1"></rect></svg>Pause</button>
+<button class="ghost" aria-label="Remove from favourites"><svg class="acc" viewBox="0 0 24 24" aria-hidden="true"><path class="fs" d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"></path></svg></button>
+<button class="ghost" aria-label="Sleep timer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></button>
+<button class="ghost" aria-label="Equalizer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v5M6 15v5M12 4v1M12 11v9M18 4v9M18 19v1"></path><circle cx="6" cy="12" r="2.2"></circle><circle cx="12" cy="8" r="2.2"></circle><circle cx="18" cy="16" r="2.2"></circle></svg></button>
+</div>
+<dl class="kv">
+<dt>Country</dt><dd>Netherlands</dd>
+<dt>Stream</dt><dd>MP3 · 192 kbps</dd>
+<dt>Buffer</dt><dd>4.2 s</dd>
+<dt>Sleep</dt><dd>off</dd>
+<dt>EQ</dt><dd>Normal</dd>
+<dt>Web</dt><dd class="acc">arrow.nl</dd>
+</dl>
+</div>
+</div>
+</div>
+</div>
+
+<div class="group">
+<div class="cap">msgsched<span>List · Edit</span></div>
+<div class="pair">
+<div class="ph">
+<div class="bar">
+<h1>Scheduled</h1>
+<button class="ib" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+</div>
+<div class="fill">
+<div class="day">Today · Sun 8 Nov</div>
+<div class="sm"><div class="tm">13:40</div><div class="grow"><div class="msg">On my way, see you in 10 minutes.</div><div class="to"><span>+1 555-010-0789</span></div></div></div>
+<div class="sm"><div class="tm">14:00</div><div class="grow"><div class="msg">Happy birthday! Dinner at 7 still on?</div><div class="to"><span>+1 555-010-0123</span></div></div></div>
+<div class="day">Thu 12 Nov</div>
+<div class="sm"><div class="tm">14:00</div><div class="grow"><div class="msg">Reminder: take the bins out tonight.</div><div class="to"><span>+1 555-010-0456</span><span class="tag">WEEKLY · THU</span></div></div></div>
+<div class="day">Sent<button>Clear</button></div>
+<div class="sm done"><div class="tm">13:40</div><div class="grow"><div class="msg">On my way, see you in 10 minutes.</div><div class="to"><span>Sat 7 Nov</span><span class="tag ok">DELIVERED</span></div></div></div>
+</div>
+<button class="fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New</button>
+</div>
+
+<div class="ph">
+<div class="bar back">
+<button class="ib" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<h1 class="sub">Edit message</h1>
+<button class="ib" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button>
+<button class="save">Save</button>
+</div>
+<div class="form">
+<div class="f"><label for="b-to-{{theme}}">To</label>
+<div class="box"><input id="b-to-{{theme}}" class="mono grow" value="+1 555-010-0456" style="font-size:15px"><button class="ib" aria-label="Pick contact"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></button></div></div>
+<div class="f"><label for="b-msg-{{theme}}">Message</label>
+<div class="box area"><textarea id="b-msg-{{theme}}" class="grow" style="font:400 15px 'Archivo',sans-serif;height:66px">Reminder: take the bins out tonight.</textarea></div>
+<div class="cnt">36/160 · 1 SMS</div></div>
+<div><span class="flbl">Starts</span>
+<div class="two">
+<button class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Thu 12 Nov</button>
+<button class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>14:00</button>
+</div></div>
+<div><span class="flbl">Repeat</span>
+<div class="seg"><button>Once</button><button>Daily</button><button class="on">Weekly</button><button>Monthly</button><button>Yearly</button></div>
+<div class="days"><button aria-label="Monday">Mo</button><button aria-label="Tuesday">Tu</button><button aria-label="Wednesday">We</button><button class="on" aria-label="Thursday">Th</button><button aria-label="Friday">Fr</button><button aria-label="Saturday">Sa</button><button aria-label="Sunday">Su</button></div></div>
+<div class="hint">next  <b>Thu 12 Nov 14:00</b><br>then  Thu 19 Nov, Thu 26 Nov …</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="group">
+<div class="cap">ntrecv<span>Messages · Detail · Settings</span></div>
+<div class="pair">
+<div class="ph">
+<div class="bar">
+<h1>Messages<small>3</small></h1>
+<button class="ib" aria-label="Accounts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg></button>
+<button class="ib" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+<button class="ib" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="fs" cx="12" cy="5" r="1.6"></circle><circle class="fs" cx="12" cy="12" r="1.6"></circle><circle class="fs" cx="12" cy="19" r="1.6"></circle></svg></button>
+</div>
+<div class="chips">
+<button class="chip">unacked</button>
+<button class="chip">10.0.2.2<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button class="chip">all topics<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+</div>
+<div class="fill">
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="6">
+<div class="nm">
+<div class="pt {{m.pc}}">{{m.pl}}</div>
+<div class="grow">
+<div class="top"><span>{{m.topic}}</span><span>{{m.t}}</span></div>
+<div class="{{m.tc}}">{{m.title}}</div>
+<div class="body">{{m.body}}</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div class="ph">
+<div class="bar back">
+<button class="ib" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+<h1 class="dim">home-alerts</h1>
+<button class="ib" aria-label="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h8"></path></svg></button>
+<button class="ib" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button>
+</div>
+<div class="np" style="padding-top:8px">
+<div style="display:flex;align-items:center;gap:10px"><span class="pt p-urg" style="width:40px;margin:0">URG</span><span class="meta" style="margin:0">13:18</span></div>
+<h2 style="margin-top:14px">Water leak detected</h2>
+<p>Leak sensor in the basement is wet.</p>
+<div class="ctl">
+<button class="bigsq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Acknowledge</button>
+</div>
+<dl class="kv">
+<dt>Server</dt><dd>10.0.2.2 · ntfy</dd>
+<dt>Sent</dt><dd>2026-11-08 13:18:02</dd>
+<dt>Received</dt><dd>2026-11-08 13:18:03</dd>
+<dt>Tags</dt><dd>rotating_light</dd>
+<dt>ID</dt><dd>kT3xQ9mW2b</dd>
+</dl>
+</div>
+</div>
+
+<div class="ph">
+<div class="bar back">
+<button class="ib" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+<h1 class="sub">Settings</h1>
+</div>
+<div class="fill">
+<div class="warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"></path><path d="M12 10v4.5M12 17.4v.1"></path></svg><div class="grow">“Pause app activity if unused” is on. Android may stop ntrecv.</div><button>Fix</button></div>
+<div class="day">Notifications</div>
+<div class="pref"><div class="t">Silent times</div><div class="v">off</div></div>
+<div class="pref"><div class="t">Priorities</div><div class="v">5 levels ›</div></div>
+<div class="pref"><div class="t">Urgent breaks Do Not Disturb</div><button class="sw" aria-label="Urgent breaks Do Not Disturb"><i></i></button></div>
+<div class="pref"><div class="t">Urgent stops sounding after</div><div class="v">10 min</div></div>
+<div class="pref"><div class="t">Warn if connection down for</div><div class="v">15 min</div></div>
+<div class="day">Messages</div>
+<div class="pref"><div class="t">Delete once acknowledged</div><button class="sw" aria-label="Delete once acknowledged"><i></i></button></div>
+<div class="pref"><div class="t">Delete after</div><div class="v">1 month</div></div>
+<div class="pref"><div class="t">Download attachments</div><div class="v">≤ 1 MB</div></div>
+<div class="day">Diagnostics</div>
+<div class="pref"><div class="t">Record log</div><button class="sw" aria-label="Record log"><i></i></button></div>
+<div class="pref"><div class="t">Hide topics in shared log</div><button class="sw on" aria-label="Hide topics in shared log"><i></i></button></div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"accent":{"editor":"enum","options":["blue","teal","mono"],"default":"blue"},"$preview":{"width":2888,"height":940}}'>
+class Component extends DCLogic {
+renderVals() {
+const theme = this.props.theme ?? 'dark';
+const accent = this.props.accent ?? 'blue';
+const st = (n, i, m, kb, fav, on) => ({ n: n, i: i, m: m, kb: kb, fav: !!fav, nofav: !fav, cls: on ? 'st on' : 'st' });
+const stations = [
+st('Arrow Classic Rock', 'AR', 'NL · MP3', '192k', true, true),
+st('Hard Rock Radio FM', 'HR', 'US · MP3', '128k'),
+st('ROCKANTENNE Alternative', 'RA', 'DE · MP3', '128k', true),
+st('RdMix Classic Rock 70s 80s 90s', 'RD', 'CA · AAC', '128k'),
+st('100 Best Ibiza Deep House', 'IB', 'CA · MP3', '128k'),
+st('DJ & Club Charts', 'DJ', 'DE · MP3', '192k'),
+st('50s 60s Retro Hits', '50', 'IT · MP3', '128k'),
+st('Capital', 'CA', 'GB · AAC', '48k'),
+st('SmoothJazz.com', 'SJ', 'US · AAC', '64k'),
+st('Radio Paradise', 'RP', 'US · FLAC', '320k')
+];
+const nm = (p, pl, topic, t, title, body, un) => ({ pc: 'p-' + p, pl: pl, topic: topic, t: t, title: title, body: body, tc: un ? 'ttl un' : 'ttl rd' });
+const msgs = [
+nm('urg', 'URG', 'home-alerts', '13:18', 'Water leak detected', 'Leak sensor in the basement is wet.', true),
+nm('high', 'HIGH', 'home-alerts', '12:52', 'Disk almost full', 'The /srv volume on homelab is at 92 percent.', true),
+nm('def', 'DEF', 'backups', '12:00', 'Weekly report', '12 jobs ran this week: 11 succeeded, 1 retried. See the dashboard for details.', true),
+nm('low', 'LOW', 'home-alerts', '11:07', 'Front door opened', 'Front door sensor reported open at 11:07.', false),
+nm('min', 'MIN', 'home-alerts', '09:45', 'Laundry done', 'The washing machine has finished.', false),
+nm('def', 'DEF', 'backups', '03:12', 'Backup finished', 'Nightly backup of the NAS completed in 42 minutes, 18.3 GB.', false)
+];
+return { theme: theme, rootCls: 'bd th-' + theme + ' ac-' + accent, stations: stations, msgs: msgs };
+}
+}
+</script>
+</body>
+</html>
