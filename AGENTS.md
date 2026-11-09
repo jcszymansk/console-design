@@ -36,9 +36,15 @@ Run the commands from the repository root through the wrapper:
 
 ```sh
 ./gradlew :design:check              # compiles, runs lint and the unit tests
+./gradlew :design:recordRoborazziDebug # writes the example preview screenshots
 ./gradlew :design:assembleRelease    # builds the release AAR
 ./gradlew help --warning-mode=all    # shows deprecation warnings; none may point at this repository
 ```
+
+`recordRoborazziDebug` writes one 720 x 1600 PNG per example preview to
+`design/build/outputs/roborazzi/`. Compare them with `design-reference/png/` for layout, spacing
+and colour. The images are not committed, and there are no baselines yet. The tests run on
+Robolectric SDK 34, because Robolectric needs Java 21 for newer SDKs.
 
 There are no device tests, so there is nothing to run on an emulator.
 
