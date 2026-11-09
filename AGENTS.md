@@ -30,6 +30,18 @@ a higher one.
 
 The build needs `ANDROID_HOME` pointing at an Android SDK with the platform for compileSdk.
 
+## Build
+
+Run the commands from the repository root through the wrapper:
+
+```sh
+./gradlew :design:check              # compiles, runs lint and the unit tests
+./gradlew :design:assembleRelease    # builds the release AAR
+./gradlew help --warning-mode=all    # shows deprecation warnings; none may point at this repository
+```
+
+There are no device tests, so there is nothing to run on an emulator.
+
 ## Rules
 
 - No hard-coded colours or text sizes outside `Color.kt`, `Type.kt` and `Theme.kt`.
