@@ -58,3 +58,5 @@ There are no device tests, so there is nothing to run on an emulator.
 - Icons are outlined, have a content description, and sit in a touch target of at least 48 dp.
 - Public API changes reach three apps: keep names stable, and say in the commit message when one
   changes.
+- Lint warnings fail the build: the apps lint this library's sources and treat warnings as
+  errors, so a warning here breaks their builds.

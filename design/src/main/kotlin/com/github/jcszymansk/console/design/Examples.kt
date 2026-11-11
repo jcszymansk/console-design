@@ -112,7 +112,7 @@ private fun EditSample() {
                     modifier = Modifier.padding(top = 8.dp))
             }
             Row { PrimaryButton("Acknowledge", onClick = {}, modifier = Modifier.weight(1f)) }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Tag("Weekly · Thu"); Tag("Delivered", TagKind.Ok) }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Tag("Weekly · Thu", TagKind.Outline); Tag("Delivered", TagKind.Ok) }
         }
     }
 }
