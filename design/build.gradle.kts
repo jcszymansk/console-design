@@ -21,6 +21,19 @@ android {
     testOptions {
         unitTests.isIncludeAndroidResources = true
     }
+
+    // The apps lint this library's sources with warningsAsErrors, so a warning here
+    // would break their builds; fail this build on the same warnings.
+    lint {
+        warningsAsErrors = true
+        abortOnError = true
+        // The first three report newer releases of versions pinned on purpose (they must
+        // equal the consuming apps'), so they would fail check on every upstream release.
+        // ObsoleteLintCustomCheck fires because the Compose BOM resolves lifecycle-runtime
+        // 2.9.4, whose bundled lint checks no longer load in AGP 9.5's lint; those checks
+        // cover lifecycle APIs this library does not call.
+        disable += setOf("GradleDependency", "AndroidGradlePluginVersion", "NewerVersionAvailable", "ObsoleteLintCustomCheck")
+    }
 }
 
 // The recorded screenshots in src/test/screenshots are the baselines: check verifies every

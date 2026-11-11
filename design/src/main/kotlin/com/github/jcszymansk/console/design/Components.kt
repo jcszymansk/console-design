@@ -51,6 +51,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 
 // ---------------------------------------------------------------------------
@@ -290,7 +291,7 @@ enum class TagKind { Outline, Accent, Ok }
 
 /** Small mono uppercase tag: LIVE, WEEKLY · THU, DELIVERED, unread count. */
 @Composable
-fun Tag(text: String, kind: TagKind = TagKind.Outline, modifier: Modifier = Modifier) {
+fun Tag(text: String, kind: TagKind, modifier: Modifier = Modifier) {
     val c = Console.colors
     val base = modifier.clip(ConsoleShapes.tag)
     val styled = when (kind) {
@@ -373,7 +374,9 @@ fun ConsoleSwitch(checked: Boolean, modifier: Modifier = Modifier) {
     ) {
         Box(
             Modifier
-                .offset(x = x, y = 3.dp)
+                .offset {
+                    IntOffset(x.roundToPx(), 3.dp.roundToPx())
+                }
                 .size(16.dp)
                 .clip(ConsoleShapes.tag)
                 .background(if (checked) c.onAccent else c.switchThumbOff),
